@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>評価学実習Ⅱ 復習アプリ（第8〜14回）</title>
+<meta name="claude:search" content="作業療法学生向けの復習アプリ。リーチ・握力、STEF、ARAT、MFT・BBT・MAL、姿勢・バランス、Barthel Index・FIMの確認問題を解き、各評価尺度の採点を画面上で練習できる。国家試験形式の5択クイズと採点計算ツールを、ティール系の配色でまとめている。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1d24);--ink:light-dark(#10282f,#e4f1f4);--mute:light-dark(#4f6970,#9bb6bd);--deep:#0F4C5C;--sky:#4BB4D2;--card:light-dark(#eef7fa,#12303a);--line:light-dark(#cfe3ea,#24495a);--hot:#ff7a59;--ok:light-dark(#0b8a6a,#4fd1a5);--ng:light-dark(#c93a52,#ff8197)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",Meiryo,"Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:6px 14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+select,input{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 10px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(120deg,#0F4C5C,#1d7d96 70%,#4BB4D2);color:#fff;padding:26px 0 0}
+header small{opacity:.85;font-size:13px}
+header h1{font-size:clamp(26px,5vw,40px);font-weight:900;margin:6px 0 4px}
+header p{margin:0 0 16px;opacity:.92;max-width:62ch}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.16);color:#fff;font-weight:700}
+nav button.on{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+<div class="wrap">
+<small>身体機能作業療法評価学実習Ⅱ｜第8〜14回</small>
+<h1>上肢機能・姿勢・ADL 復習アプリ</h1>
+<p>確認問題で知識を固め、採点ツールで BI・FIM・ARAT などの点数のつけ方を練習します。</p>
+<nav id="nav">
+<button data-v="quiz" class="on">確認問題</button>
+<button data-v="bi">BI</button>
+<button data-v="fim">FIM</button>
+<button data-v="arat">ARAT</button>
+<button data-v="mft">MFT</button>
+<button data-v="bbt">BBT・握力</button>
+<button data-v="mal">MAL</button>
+</nav>
+</div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+section.view{display:none}section.view.on{display:block}
+.panel{background:var(--card);border-radius:16px;padding:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chips button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.lbl{font-size:14px;font-weight:700;color:var(--mute);margin-top:6px}
+.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700;padding:8px 26px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--sky)}
+.qtext{font-size:19px;font-weight:700;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:start;display:flex;gap:10px;align-items:center;background:var(--bg)}
+.opts button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:14px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,var(--bg))}
+.exp{margin-top:14px;padding:14px;border-radius:12px;background:var(--bg);border-inline-start:5px solid var(--sky)}
+.exp strong.ok{color:var(--ok)}.exp strong.ng{color:var(--ng)}
+.big{font-size:52px;font-weight:900;color:var(--deep);line-height:1}
+:root[data-theme=dark] .big{color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--sky)}}
+.rev{margin-top:14px;display:grid;gap:8px}.rev div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+</style>
+<main class="wrap">
+<section class="view on" id="v-quiz">
+<div class="panel" id="qsetup">
+<h2 style="font-size:24px">確認問題</h2>
+<div class="lbl">範囲</div>
+<div class="chips" id="scope"></div>
+<div class="lbl">問題数</div>
+<div class="chips" id="count"><button data-n="10" class="on">10問</button><button data-n="20">20問</button><button data-n="999">すべて</button></div>
+<div class="row"><button class="go" id="start">はじめる</button><button id="startWrong">間違えた問題だけ（<span id="wn">0</span>問）</button></div>
+<p style="font-size:13px;color:var(--mute);margin:12px 0 0">選択肢の順番は毎回入れ替わります。間違えた問題はこの端末のブラウザに記録されます。</p>
+</div>
+<div class="panel" id="qplay" hidden></div>
+</section>
+
+<style>
+.tool h2{font-size:26px}.tool .sub{color:var(--mute);margin:4px 0 14px}
+.sum{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin-bottom:14px}
+.sum b{font-size:34px;font-weight:900}.sum span{font-size:14px;opacity:.9}
+.item{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.item h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.item h3 em{font-style:normal;font-size:13px;color:var(--mute);font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{padding:4px 10px;font-size:14px;line-height:1.3;background:var(--bg)}
+.seg button.on{background:var(--sky);border-color:var(--sky);color:#06222b;font-weight:700}
+.seg button:disabled{opacity:.45;cursor:default}
+.grp{font-weight:900;color:var(--deep);margin:18px 0 8px;font-size:15px}
+:root[data-theme=dark] .grp{color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .grp{color:var(--sky)}}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:9px;background:var(--hot);color:#fff;margin-inline-start:6px;vertical-align:middle}
+.tag.g{background:var(--line);color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin:8px 0}
+.flow{background:var(--bg);border:2px solid var(--sky);border-radius:14px;padding:14px;margin-bottom:16px}
+.flow .qq{font-weight:700;margin-bottom:8px}
+.res{font-size:22px;font-weight:900;color:var(--hot)}
+.bars{display:grid;gap:4px;margin:10px 0 18px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--sky)}
+.bars i.lo{background:var(--hot)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.fields label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.out{margin-top:14px;display:grid;gap:8px}.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.mal{display:grid;grid-template-columns:minmax(0,1fr) 6.5em 6.5em;gap:6px 8px;align-items:center}
+.mal select{padding:4px 6px}
+.mal .h{font-size:13px;font-weight:700;color:var(--mute)}
+</style>
+
+<section class="view tool" id="v-bi">
+<h2>Barthel Index（できるADL）</h2>
+<p class="sub">10項目・0〜100点。評価場面で、補助具を使って一人で安全にできれば「自立」。</p>
+<div class="sum"><span>合計</span><b id="biT">0</b><span>/ 100点</span><span id="biN"></span></div>
+<div class="row" style="margin:0 0 12px"><button id="biCase">第14回の事例を入れる</button><button id="biClr">クリア</button></div>
+<div id="biL"></div>
+</section>
+
+<section class="view tool" id="v-fim">
+<h2>FIM（しているADL）</h2>
+<p class="sub">18項目・各1〜7点・18〜126点。病棟や自宅でふだん「している」様子で採点する。</p>
+<div class="flow" id="flow"></div>
+<div class="sum"><span>運動</span><b id="fimM">–</b><span>/91</span><span>認知</span><b id="fimC">–</b><span>/35</span><span>合計</span><b id="fimT">–</b><span>/126</span></div>
+<div class="row" style="margin:0 0 12px"><button id="fimCase">第14回の事例（運動項目）を入れる</button><button id="fimClr">クリア</button></div>
+<div class="bars" id="fimBars"></div>
+<div id="fimL"></div>
+<p class="note">4つのルール：①している ADL で採点 ②行っていなければ1点 ③迷ったら低い方 ④根拠（いつ・どこで・誰が見たか）を書く。</p>
+</section>
+
+<section class="view tool" id="v-arat">
+<h2>ARAT（階層的な採点）</h2>
+<p class="sub">各項目0〜3点、57点満点。1番目（最も難しい）→2番目（最も易しい）の順に入れると、不要な項目は自動で決まります。</p>
+<div class="sum"><span>合計</span><b id="arT">–</b><span>/ 57点</span><span id="arS"></span></div>
+<div class="row" style="margin:0 0 12px"><button id="arClr">クリア</button></div>
+<div id="arL"></div>
+<p class="note">3＝正常に実行／2＝できるが時間がかかる・拙劣／1＝一部だけ完了／0＝できない（押せるだけも0）。時間制限はなく、非麻痺側と比べて判断する。</p>
+</section>
+
+<section class="view tool" id="v-mft">
+<h2>MFT（脳卒中上肢機能検査）</h2>
+<p class="sub">各課題で「達成できた最も高い段階」を選ぶ。3回試行して最大のパフォーマンスを記録。</p>
+<div class="sum"><span>MFT-S</span><b id="mfS">0</b><span>/32</span><span>MFS</span><b id="mfF">0</b><span>/100</span><span id="mfB"></span></div>
+<div class="row" style="margin:0 0 12px"><button id="mfClr">クリア</button></div>
+<div id="mfL"></div>
+<p class="note">MFS＝MFT-S×3.125。MFS 56 は「56％回復」ではない。合計が同じでも近位と手指のどちらが残っているかで障害像は違う。</p>
+</section>
+
+<section class="view tool" id="v-bbt">
+<h2>BBT と 握力の解釈</h2>
+<p class="sub">BBT：15秒練習→60秒。指先が仕切りを越えたものを数え、2個同時は1個。</p>
+<div class="panel">
+<div class="fields">
+<label>麻痺側（個/60秒）<input id="bP" type="number" inputmode="numeric" min="0"></label>
+<label>非麻痺側（個/60秒）<input id="bN" type="number" inputmode="numeric" min="0"></label>
+<label>前回の麻痺側（任意）<input id="bPrev" type="number" inputmode="numeric" min="0"></label>
+</div>
+<div class="out" id="bOut"></div>
+</div>
+<h2 style="margin-top:26px">握力</h2>
+<p class="sub">機種・方法（新体力テスト法／ASHT推奨法）・肢位・利き手を必ず記録する。</p>
+<div class="panel">
+<div class="fields">
+<label>性別<select id="gS"><option value="m">男性</option><option value="f">女性</option></select></label>
+<label>右（kg）<input id="gR" type="number" inputmode="decimal" min="0" step="0.1"></label>
+<label>左（kg）<input id="gL" type="number" inputmode="decimal" min="0" step="0.1"></label>
+</div>
+<div class="out" id="gOut"></div>
+</div>
+</section>
+
+<section class="view tool" id="v-mal">
+<h2>MAL-14（生活での使用）</h2>
+<p class="sub">最近1週間について、AOU（どのくらい使ったか）とQOM（どのくらい上手に）を0〜5で。しなかった動作は「—」のまま（分母に入れない）。</p>
+<div class="sum"><span>AOU</span><b id="maA">–</b><span>QOM</span><b id="maQ">–</b><span id="maN"></span></div>
+<div class="panel">
+<div class="mal" id="maL"></div>
+<div class="fields" style="margin-top:16px">
+<label>前回のAOU（任意）<input id="maPA" type="number" inputmode="decimal" step="0.1" min="0" max="5"></label>
+<label>前回のQOM（任意）<input id="maPQ" type="number" inputmode="decimal" step="0.1" min="0" max="5"></label>
+</div>
+<div class="out" id="maOut"></div>
+<div class="row"><button id="maClr">クリア</button></div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- views ---------- */
+const views=['quiz','bi','fim','arat','mft','bbt','mal'];
+function show(v){if(!views.includes(v))v='quiz';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.v;show(b.dataset.v)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- quiz data: [範囲, 問題, [正解, 誤答...], 解説] ---------- */
+const SC={r:'第8回 リーチ・握力',s:'第9回 STEF',a:'第10回 ARAT',m:'第11回 MFT・BBT・MAL',p:'第12・13回 姿勢・バランス',d:'第14回 BI・FIM'};
+const Q=[
+['r','視覚情報処理の背側経路（頭頂連合野へ向かう経路）が主に担うのはどれか。',['対象の位置・距離・方向','対象の形','対象の意味（用途）','対象の色','対象の名前'],'背側経路は where 系（どこにあるか）、腹側経路は what 系（何か）。頭頂葉損傷ではリーチの軌道や方向が対象に合わなくなることがある。'],
+['r','リーチ動作の初期（手を弾道的に加速させる段階）を主に担う制御はどれか。',['フィードフォワード制御','フィードバック制御','脊髄反射','緊張性迷路反射','代償的姿勢調節'],'初期は内部モデルにもとづくフィードフォワード。後半〜把握は固有感覚や小脳によるフィードバックで軌道のずれを修正する。'],
+['r','pre-shaping について正しいのはどれか。',['到達運動の初期に物の形・大きさに合わせて手の形を準備する','物をつかんだ後に握り直すこと','運動麻痺だけが原因で低下する','把握の後半にフィードバックで生じる','小脳損傷でのみ低下する'],'pre-shaping は到達運動の初期に起こり、頭頂葉の損傷で低下すると報告されている。手の形の問題を麻痺だけのせいと決めつけない。'],
+['r','上肢を180°挙上したときの肩甲上腕リズムで、肩甲骨の上方回旋はおよそ何度か。',['60°','30°','45°','90°','120°'],'肩甲上腕関節：肩甲骨＝2：1。180°なら肩甲上腕関節で約120°、肩甲骨の上方回旋で約60°。'],
+['r','setting phase について正しいのはどれか。',['挙上の最初の約30°で肩甲骨が固定される時期','挙上の最後の約30°で肩甲骨が大きく動く時期','肘伸展の最終域','前腕回外の初期','握力測定の準備段階'],'挙上初期の約30°は、肩甲骨が固定されるか、わずかに内転・下方回旋する時期。脳卒中では早期に肩甲骨を挙上させる代償が出やすい。'],
+['r','肩の外転（側方挙上）で大結節が通る経路と、それを助ける回旋の組合せで正しいのはどれか。',['後外側路 ― 外旋','前方路 ― 外旋','後外側路 ― 内旋','中間路 ― 内旋','前方路 ― 内旋'],'屈曲は内旋域の前方路（内旋が助ける）、外転は後外側路（外旋が助ける）。痙縮で内旋パターンが強いと外転の獲得が難しい。'],
+['r','外転0〜30°で外転に働き、その後は上腕骨頭を関節窩に引きつけて三角筋とフォースカップルをつくる筋はどれか。',['棘上筋','大胸筋','上腕二頭筋長頭','広背筋','大円筋'],'棘上筋は三角筋による骨頭の上方移動を防ぐ。腱板筋群の麻痺で動的安定性が崩れる。'],
+['r','握力が最も強く発揮される手関節の肢位はどれか。',['軽度背屈位','最大背屈位','軽度掌屈位','最大掌屈位','最大橈屈位'],'軽い背屈位で指の屈筋が力を出しやすい長さに保たれる。掌屈位では屈筋が短くなりすぎる（能動不全）。'],
+['r','ASHT推奨法による握力測定で正しいのはどれか。',['座位で肘90°屈曲、各手3回の平均を記録する','立位で腕を下げ、左右交互に2回ずつ測る','良い方の値をkg未満切り捨てで記録する','肘は完全伸展位で測る','スメドレー式握力計を用いる'],'ASHT推奨法：座位、肩内転・中間位、肘90°、前腕中間位、手関節0〜30°背屈、Jamar型ハンドル位置2、各手3回の平均。ほかの選択肢の多くは新体力テスト法。'],
+['r','新体力テスト法の握力測定で、握り幅を合わせる目安はどれか。',['示指のPIP関節がほぼ直角になる幅','母指のIP関節が伸展する幅','小指のDIP関節が直角になる幅','MP関節が完全伸展する幅','Jamar型のハンドル位置5'],'示指PIP関節がほぼ90°で屈筋が力を出しやすい。多くの人が最大の力を出せる条件にそろえる。'],
+['r','AWGS 2019（サルコペニア）の握力低下の基準で正しいのはどれか。',['男性28kg未満・女性18kg未満','男性26kg未満・女性18kg未満','男性30kg未満・女性20kg未満','男性28kg未満・女性20kg未満','男性25kg未満・女性15kg未満'],'AWGS 2019：男性28kg未満、女性18kg未満で握力低下。'],
+['r','脳卒中後の手指機能で一般に難しいのはどれか。',['握った物を指を伸ばして離すこと','指全体をまとめて曲げること（集団屈曲）','手関節を掌屈すること','肩甲帯を挙上すること','前腕を回内すること'],'集団屈曲は早期から出やすいが、離すには外在伸筋に加えて手内在筋の働きが必要で難しい。'],
+['r','Hellerらの報告で、3か月後の上肢機能が予後不良とされる条件はどれか。',['発症後24時間以内に測定できる握力が出ない','発症後1週で肩の挙上が90°未満','発症後4週でBBTが10個未満','発症後3か月でMALが1点未満','発症後6か月でピンチ力が出ない'],'発症後24時間以内に握力が出なければ予後不良。ただし予後予測は確率的なもので、重度でも急性期から訓練を行う。'],
+['s','STEFについて正しいのはどれか。',['10種類の物品を運ぶ時間を測り、片手100点満点で表す','19項目を0〜3点で採点する','左右合わせて100点満点である','時間制限はない','1981年に英国で開発された'],'STEFは1974年に日本で開発（金子ら）。所要時間を1項目1〜10点に換算し、左右別々に100点満点。'],
+['s','STEFを実施する順番で正しいのはどれか。',['非麻痺側（障害の軽い側）から行う','必ず麻痺側から行う','必ず左手から行う','両手同時に行う','利き手は最後に行う'],'原則は右→左だが、非麻痺側があればそちらから。左利きの人は左手から。'],
+['s','STEFで同じ項目を3回失敗した（落とした・置き間違えた）場合の扱いはどれか。',['その項目は不能（0点）とする','4回目を行う','最も速い試行を採用する','1点とする','次の項目の得点を2倍にする'],'落とした・置き間違えたらやり直し。同じ項目で3回失敗したら不能（0点）。'],
+['s','STEFで制限時間を超えた場合の対応はどれか。',['止めて、時間内に運べた個数を記録する','すべて運び終わるまで続ける','最初からやり直す','声をかけて急かす','持ち方を教えて再開する'],'各項目に30〜70秒の制限時間がある。途中で持ち方を教えたり何度も急かしたりしない。'],
+['s','STEFの検査10の物品はどれか。',['ピン','小球','布','金円板','大球'],'1大球 2中球 3大直方 4中立方 5木円板 6小立方 7布 8金円板 9小球 10ピン。大きく握る物から小さくつまむ物へ。'],
+['s','右手でSTEFを行うとき、木円板の移動方向はどれか（第58回国家試験）。',['右手前から左手前へ','左の枠から右の枠へ','手前中央から右の枠へ','右の枠から左の枠へ','奥から手前へ'],'木円板は右手前から左手前へ。大球は右の枠から左の枠、中球は手前中央から右の枠へ。'],
+['s','STEFで小さい物品の項目だけ遅い場合、まず確認するのはどれか。',['つまみ・感覚・巧緻性','肩の屈曲可動域','体幹の前傾','下肢の筋力','座位の安定性だけ'],'大きい物で遅い→リーチ・肩・体幹、小さい物で遅い→つまみ・感覚・巧緻性を確認する。'],
+['s','STEFの所要時間の記録単位はどれか。',['0.1秒','1秒','5秒','0.01秒','10秒'],'「用意、はい」で開始し、最後の物品が所定の位置に置かれたら止めて、0.1秒単位で記録する。'],
+['s','STEFの採点で正しいのはどれか。',['得点プロフィールを用いて所要時間を1〜10点に換算する','全項目に共通する換算式で計算する','秒数そのものを得点とする','不能の項目は1点とする','左右の平均を記録する'],'全項目に共通する換算式はない。必ず正式な得点プロフィールを使い、秒数と観察メモも残す。'],
+['a','ARATの構成で正しいのはどれか。',['4つのサブテスト・19項目・0〜57点','4つのサブテスト・10項目・0〜100点','3つのサブテスト・19項目・0〜66点','8課題・32項目','14項目・0〜56点'],'つかみ6・握り4・つまみ6・粗大運動3の19項目。各0〜3点で57点満点。'],
+['a','ARATのサブテストと満点の組合せで正しいのはどれか。',['握り ― 12点','つかみ ― 12点','つまみ ― 9点','粗大運動 ― 18点','握り ― 18点'],'つかみ18・握り12・つまみ18・粗大運動9。'],
+['a','ARATの階層的な採点で、つかみの1番目の項目が3点だった。正しい対応はどれか。',['残りを行わず、つかみは18点とする','2番目の項目を行う','残りの5項目をすべて行う','つかみは3点とする','つかみは0点として握りへ進む'],'最も難しい1番目が3点なら、そのサブテストの全項目を3点とする。'],
+['a','ARATで、つかみの1番目が2点、2番目（最も易しい項目）が0点だった。つかみの得点はどれか。',['0点','2点','3点','6点','残り4項目を行って決める'],'1番目が3点未満なら2番目を行い、2番目が0点ならそのサブテストは0点。1点以上なら残りをすべて行う。'],
+['a','ARATの粗大運動の階層ルールで正しいのはどれか。',['1項目目（後頭部）が0点なら全項目0点','2項目目で判定する','必ず3項目すべて行う','1項目目が3点でも残りを行う','口元の項目から始める'],'粗大運動だけ例外：1項目目が3点なら9点、0点なら0点で終了。'],
+['a','ARATの採点基準で正しいのはどれか。',['時間制限はなく、非麻痺側と比べて正常に行えたかで判断する','各項目に60秒の制限時間がある','0〜4点で採点する','物を押して移動できれば1点','練習は何度でも行わせる'],'時間制限はない。非麻痺側と比べてはっきり時間がかかる・大きな困難があれば1点減らす。押せるだけは0点。'],
+['a','ARATの握りで、前腕を回内せず体幹を側方に曲げて水を注いだ。採点はどれか。',['1点','0点','2点','3点','やり直して最良を採る'],'注げても代償で行った場合は1点。'],
+['a','ARATの粗大運動で、頭を下に曲げて課題を容易にした場合の採点はどれか。',['1点','0点','2点','3点','採点しない'],'頭を下に曲げて容易にした→1点。頸部を曲げたあと伸ばして到達を助けた→2点。'],
+['a','慢性期脳卒中におけるARATの臨床的に意味のある変化（van der Leeら）はどれか。',['約5.7点','約1点','約10点','約15点','約0.5点'],'慢性期で約5.7点とする報告がある。'],
+['a','ARATの実施順で正しいのはどれか。',['つかみ → 握り → つまみ → 粗大運動','粗大運動 → つかみ → 握り → つまみ','つまみ → つかみ → 握り → 粗大運動','握り → つかみ → 粗大運動 → つまみ','順番は自由'],'つかみ→握り→つまみ→粗大運動の順。左右は別々に、麻痺のない（軽い）側から。'],
+['a','ARATの実施条件で正しいのはどれか。',['課題中に立ち上がるのは不可','筋緊張を下げる介入をしてから課題を行う','肘掛けつきの椅子を用いる','棚の上面は台から60cm','練習を何度も繰り返させる'],'肘掛けのない高さ40cmの椅子か車いす。机に近づく・もたれるのは可だが立ち上がりは不可。棚は台から37cm。治療的介入は行わない。'],
+['m','MFTについて正しいのはどれか。',['8課題・32項目で、MFS＝MFT-S×3.125','10項目・100点満点','4サブテスト・57点満点','60秒間に運んだ積み木の数','自己報告で0〜5点'],'東北大学（中村隆一ら）が開発。8課題・32項目、各項目可1点・不可0点。'],
+['m','MFT-Sが18点のとき、MFSはどれか。',['56.25点','18点','36点','50点','57.6点'],'18×3.125＝56.25。MFS 56は「56％回復」ではない点に注意。'],
+['m','MFTの「腕の動作」に含まれないのはどれか。',['GR（握る）','FE（前方挙上）','LE（側方挙上）','PO（後頭部に触れる）','PD（背部に触れる）'],'腕の動作はFE・LE・PO・PD。GR・PIは手指動作、CC・PPは腕と手の活動。'],
+['m','MFTの判定ルールで正しいのはどれか。',['3回試行して達成できなければ0点とし、最大のパフォーマンスを記録する','3回の平均を記録する','1回だけ実施する','時間内の平均個数を記録する','健側での支持はすべての課題で可'],'達成＝1点。平均ではなく最大値。CC・PPは健側での支持不可、GR・PIは手首支持可。'],
+['m','MFTのCC（立方体を運ぶ）とPP（ペグボード）の制限時間の組合せで正しいのはどれか。',['CC 5秒 ― PP 30秒','CC 30秒 ― PP 5秒','CC 60秒 ― PP 60秒','CC 15秒 ― PP 60秒','CC 10秒 ― PP 20秒'],'CCは5秒間に運べる立方体の数、PPは30秒間に立てられるペグの数。'],
+['m','MFSとブルンストロームステージの目安で、MFS 20〜40に相当するのはどれか。',['ステージⅢ','ステージⅠ','ステージⅡ','ステージⅤ','ステージⅥ'],'MFS 20〜40はⅢ相当、40〜60はⅣ相当。'],
+['m','BBTで、積み木を2個同時に運んだ場合の数え方はどれか。',['1個','2個','0個','やり直し','0.5個'],'2個以上を同時に運んでも1個と数える。'],
+['m','BBTで数えないのはどれか。',['指先が仕切りを越えずに投げ入れた積み木','指先が仕切りを越えて運ばれた積み木','仕切りを越えた後に箱の外へ落ちた積み木','2個同時に運んだ積み木','終了直前に運んだ積み木'],'指先が仕切りを越えていなければ数えない。越えた後に箱外へ落ちたものは数える。'],
+['m','BBTの手順で正しいのはどれか。',['15秒の練習のあと60秒で数える','30秒の練習のあと30秒で数える','練習なしで60秒','60秒を3回行い平均','麻痺側から実施する'],'練習15秒→本番60秒。非麻痺側→麻痺側の順。'],
+['m','脳卒中患者のBBTの最小可検変化量（MDC, Chenら 2009）はどれか。',['5.5個','1.0個','10個','15個','0.98個'],'前後比較では5〜6個程度の差は測定誤差の可能性がある。0.98は再検査信頼性（ICC）。'],
+['m','MALについて正しいのはどれか。',['AOU（使用量）とQOM（動作の質）を各0〜5点で聞く','検査者が60秒で計測する','8課題を観察する','各項目0〜3点の観察評価','日本語版は30項目'],'Taubら（1993）がCI療法の効果判定のために開発。半構造化面接の自己報告。日本語版は14項目（高橋ら 2009）。'],
+['m','MALの得点の出し方で正しいのはどれか。',['採点した項目の合計を採点した項目数で割る','しなかった項目は0点として14で割る','AOUとQOMを合計する','最高点の項目を採用する','QOMからAOUを引く'],'得点は平均。除外した項目は分母に入れない。'],
+['m','発症早期脳卒中におけるMALの臨床的に意味のある変化（MCID, Langら 2008）はどれか。',['1.0〜1.1点','0.2点','2.5点','5.5点','5.7点'],'MCIDは約1点。5.5はBBTのMDC、5.7はARATの慢性期の値。'],
+['m','BBTやMFTは良好なのにMALが低い。まず考えるのはどれか。',['学習性不使用','MALの天井効果','測定機器の故障','運動失調','BBTの床効果'],'「できる」のに「使っていない」能力と実行状況のズレ。生活で麻痺手を使う課題を設定し、MALの改善で効果を判断する。'],
+['p','立位を矢状面から観察したとき、理想的な重心線が通らないのはどれか。',['内果','耳垂','肩峰','大転子','膝関節前部'],'矢状面：耳垂・肩峰・大転子・膝関節前部・外果のやや前方。内果は通らない。'],
+['p','後方（前額面）からの立位観察で基準線が通る点はどれか。',['殿裂','耳垂','大転子','肩峰','外果'],'前額面：後頭隆起・椎骨棘突起・殿裂・両膝関節内側の中央・両内果の中央。'],
+['p','Hofferの座位能力分類（JSSC版）の分類2はどれか。',['手で座面を支えれば30秒間座れる','手の支持なしで30秒間座れる','手で支えても座れない','背もたれがあれば座れる','介助者が支えれば座れる'],'分類1：支持なし、分類2：手で支えれば、分類3：支えても座れない。日内変動があれば低い方。'],
+['p','仙骨座りで起こりやすい問題として誤っているのはどれか。',['腹式呼吸が優位になる','頭頸部が伸展し誤嚥のリスクが増す','仙骨部・坐骨結節部にずれ力が加わる','脊柱全体が後弯する','頸部筋が緊張する'],'腹部が圧迫され横隔膜が下がりにくく、胸式優位になる。'],
+['p','車椅子の身体計測で、バックサポートの高さを決めるのに用いるのはどれか。',['座位腋窩高','座位臀幅','座位肘頭高','座位下腿長','座底長'],'臀幅→座幅、肘頭高→アームサポート、下腿長→座面高・フットサポート、座底長→奥行き、腋窩高→バックサポート。'],
+['p','マット評価で臥位の評価を座位より先に行う理由はどれか。',['座位では重力と筋緊張の影響を受けるため','臥位の方が時間がかかるため','座位では計測できないため','褥瘡を予防するため','対象者が疲れないため'],'臥位との差が、座位で支援すべきポイントになる。'],
+['p','Kendallの分類で、骨盤が前へ移動し上半身が後ろへ反る不良姿勢はどれか。',['スウェイバック型','後弯・前弯型','平背型','円背','理想的アライメント'],'スウェイバック型は胸椎後弯が長く、骨盤後傾を伴う。'],
+['p','片麻痺患者の立位姿勢でよくみられる特徴はどれか。',['麻痺側足部の内反尖足','重心が麻痺側へ偏る','麻痺側肩甲帯の挙上・前方突出','麻痺側股関節の外旋','麻痺側膝の屈曲拘縮が必発'],'重心は非麻痺側へ偏る。肩甲帯は下制・後退、股関節内旋、反張膝、内反尖足。'],
+['p','姿勢反射と中枢の組合せで正しいのはどれか。',['平衡反応 ― 大脳皮質','立ち直り反応 ― 脊髄','ATNR ― 大脳皮質','保護伸展反応 ― 脊髄','交叉性伸展反射 ― 中脳'],'大脳皮質：平衡反応、中脳：立ち直り・保護伸展、脳幹：緊張性反射、脊髄：脊髄反射。'],
+['p','予測的姿勢調節（APAs）について正しいのはどれか。',['主動作筋の活動に先行して姿勢筋が活動する','外乱を受けた後に生じる','フィードバック制御による','片麻痺患者の非麻痺側では低下しない','外側皮質脊髄路が主に関与する'],'フィードフォワード制御。腕を素早く上げると三角筋より約50〜100ms早く大腿二頭筋・対側脊柱起立筋が働く。'],
+['p','小さな揺れに対して用いられる姿勢戦略はどれか。',['足関節戦略','股関節戦略','ステッピング戦略','保護伸展反応','上肢支持'],'小さな揺れ→足関節戦略、大きく速い揺れ・狭い足場→股関節戦略、一歩踏み出す→ステッピング。片麻痺は股関節戦略をとりやすい。'],
+['p','Horakのバランスを支える6要素に含まれないのはどれか。',['筋緊張の左右差','生体力学的要因','感覚戦略','空間定位','認知過程'],'6要素：生体力学的要因・運動戦略・感覚戦略・空間定位・動的バランス・認知過程。'],
+['p','直立検査で、屋外歩行自立の目安とされるのはどれか。',['Mann肢位で20秒保持','閉脚立位で5秒保持','片脚立位で5秒保持','閉眼立位で10秒保持','開脚立位で60秒保持'],'閉脚立位20秒は屋内歩行自立、Mann肢位20秒は屋外歩行自立の目安。'],
+['p','Functional Reach Testの手順で正しいのはどれか。',['練習2回のあと本番3回の平均を記録する','足を踏み出してもよい','肩90°外転位で行う','示指先端の位置を記録する','1回だけ測定する'],'足を肩幅、肩90°屈曲・肘伸展・握りこぶし、第3中手骨頭の位置を記録。'],
+['p','組合せで正しいのはどれか。',['FRT ― 前方へのリーチ距離','TUG ― 10m歩行の時間','TCT ― 立位保持時間','FES-I ― 片脚立位時間','Mann検査 ― 閉脚での立位'],'TUGは3m、TCTは寝返り・起き上がり・座位保持、FES-Iは転倒恐怖、Mannは継ぎ足。'],
+['p','BBSについて正しいのはどれか。',['14項目・各0〜4点・56点満点','12項目・各0〜3点・36点満点','17項目・23点満点','27項目・108点に対する％','4項目・100点満点'],'45点以下で転倒リスクが高いとする報告（地域在住高齢者）。ほかはPASS、TIS、BESTest、TCT。'],
+['p','FES-Iについて正しいのはどれか。',['点数が高いほど転倒への恐怖感が強い','バランスへの自信を0〜100％で答える','14項目で構成される','点数が高いほど自己効力感が高い','観察による客観的評価である'],'16項目、各1〜4点、16〜64点。0〜100％で答えるのはABC Scale。'],
+['d','FIMについて正しいのはどれか。',['認知項目を含む','10項目で構成される','満点は100点である','「できるADL」を評価する','各項目0〜4点で採点する'],'FIMは18項目（運動13・認知5）、各1〜7点、18〜126点で「しているADL」を評価する。'],
+['d','FIMで、動作の75％以上を自分で行い、介助者が体に触れて手伝う場合の点数はどれか。',['4点','2点','3点','5点','6点'],'触れる介助あり：75％以上4点、50〜74％3点、25〜49％2点、25％未満1点。'],
+['d','Barthel Indexで最高15点が配点される項目の組合せはどれか。',['移乗と歩行','食事と移乗','歩行と階段昇降','トイレ動作と入浴','着替えと移乗'],'15点は移乗・歩行。5点か0点は整容・入浴。残り6項目は10・5・0点。'],
+['d','Barthel Indexで5点か0点の2段階しかない項目はどれか。',['整容','食事','着替え','階段昇降','排尿コントロール'],'整容と入浴は自立5点、それ以外0点。'],
+['d','Barthel Indexの歩行で15点とする距離の基準はどれか。',['45m以上','15m以上','30m以上','50m以上','100m以上'],'BIは45m。FIMの移動は50m（家屋内の例外は15m以上）。'],
+['d','FIMの歩行・車椅子について正しいのはどれか。',['車椅子の自走は最高6点','車椅子で50m自走できれば7点','入院時と退院時で違う移動手段で採点してよい','15m未満の歩行は2点','両方使うときは点数の高い方で採点する'],'いちばん多く使う手段で採点し、入院時と退院時は同じ手段で。15m未満は1点。'],
+['d','FIMの運動項目の得点範囲はどれか。',['13〜91点','0〜91点','18〜126点','5〜35点','13〜100点'],'運動13項目は13〜91点、認知5項目は5〜35点、合計18〜126点。'],
+['d','FIMの清拭について正しいのはどれか。',['首から下の10部位で判断し、背中は除く','浴槽への出入りを含む','洗髪を含む','5部位で判断する','背中を含む12部位で判断する'],'目安：8〜9部位→4点、5〜7部位→3点、3〜4部位→2点、2部位以下→1点。浴槽の出入りは移乗で採点。'],
+['d','FIMのトイレ動作に含まれないのはどれか。',['便器への移乗','衣服を下げる','陰部を清潔にする','衣服を上げる','後始末（拭く）'],'便器への移乗は「移乗：トイレ」で別に採点する。'],
+['d','尿器を自分で使い介助は要らないが、夜間に週1〜2回失禁する。FIMの排尿管理は何点か。',['3点','6点','4点','5点','2点'],'介助量（6点相当）と失敗頻度（1日1回未満＝3点相当）の低い方を採る。'],
+['d','FIMで、危険なためまだ行っていない階段昇降の点数はどれか。',['1点','0点','2点','4点','採点しない'],'行っていない動作は1点。FIMに0点はない。'],
+['d','FIMの採点ルールとして正しいのはどれか。',['2つの点数で迷ったら低い方をつける','訓練室でできれば病棟の様子に関係なく自立とする','迷ったら高い方をつける','見守りだけなら6点','補助具を使えば5点'],'している ADL で採点し、迷ったら低い方。見守り・準備は5点、補助具使用は6点。'],
+['d','FIMの認知項目の5点について正しいのはどれか。',['促し・手助けが要る場面が10％未満','見守りが常に必要','75〜90％を自分で行う','補助具を使う','時間がかかる'],'認知項目の5点は「促しが要るのは10％未満」。運動項目の5点（監視・準備）とは考え方が少し違う。'],
+['d','FIMの移乗（ベッド・椅子・車椅子）で、行きと帰りで介助量が違う場合の採点はどれか。',['低い方で採点する','高い方で採点する','平均を取る','行きだけで採点する','帰りだけで採点する'],'低い方で採点する。体に触れて支えれば、どんなに軽くても4点以下。'],
+['d','「できるADL」と「しているADL」について正しいのはどれか。',['BIはできるADL、FIMはしているADLの代表的な尺度である','BIはしているADLを評価する','FIMは訓練室での最大能力を評価する','両者は常に一致する','FIMは1965年に開発された'],'BIはMahoney & Barthel（1965）、FIMはGrangerら（1983）。訓練室での能力と病棟での実行状況の差を埋めるのがOTの仕事。']
+];
+
+/* ---------- quiz ---------- */
+let scope='all',count=10,wrong=new Set(store.get('eval2b-wrong',[]).filter(i=>i<Q.length)),run=null;
+const nOf=k=>Q.filter(q=>k==='all'||q[0]===k).length;
+$('#scope').innerHTML=[['all','全範囲']].concat(Object.entries(SC)).map(([k,v])=>`<button data-k="${k}" class="${k==='all'?'on':''}">${v}（${nOf(k)}）</button>`).join('');
+const wn=()=>{$('#wn').textContent=[...wrong].filter(i=>scope==='all'||Q[i][0]===scope).length};wn();
+$('#scope').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scope=b.dataset.k;$('#scope').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));wn()});
+$('#count').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;count=+b.dataset.n;$('#count').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+function start(onlyWrong){let p=Q.map((q,i)=>i).filter(i=>scope==='all'||Q[i][0]===scope);if(onlyWrong)p=p.filter(i=>wrong.has(i));if(!p.length){$('#wn').textContent='0';return}
+run={p:shuf(p).slice(0,count),k:0,ok:0,miss:[]};$('#qsetup').hidden=true;$('#qplay').hidden=false;renderQ()}
+$('#start').onclick=()=>start(false);$('#startWrong').onclick=()=>start(true);
+function renderQ(){const id=run.p[run.k],q=Q[id];run.ord=shuf(q[2].map((_,i)=>i));run.done=false;
+$('#qplay').innerHTML=`<div class="qmeta"><span>${SC[q[0]]}</span><span>${run.k+1} / ${run.p.length}　正解 ${run.ok}</span></div><div class="bar"><i style="width:${run.k/run.p.length*100}%"></i></div>
+<div class="qtext">${esc(q[1])}</div><div class="opts">${run.ord.map((o,n)=>`<button data-o="${o}"><b>${n+1}</b><span>${esc(q[2][o])}</span></button>`).join('')}</div><div id="qx"></div>`}
+$('#qplay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run)return;
+if(b.dataset.o!==undefined&&!run.done){run.done=true;const id=run.p[run.k],q=Q[id],good=b.dataset.o==='0';
+$('#qplay').querySelectorAll('.opts button').forEach(x=>{if(x.dataset.o==='0')x.classList.add('ok');else if(x===b)x.classList.add('ng')});
+if(good){run.ok++;wrong.delete(id)}else{run.miss.push(id);wrong.add(id)}store.set('eval2b-wrong',[...wrong]);
+$('#qx').innerHTML=`<div class="exp"><strong class="${good?'ok':'ng'}">${good?'正解':'不正解：正解は「'+esc(q[2][0])+'」'}</strong><br>${esc(q[3])}</div><div class="row"><button class="go" data-a="next">${run.k+1<run.p.length?'次の問題':'結果を見る'}</button></div>`;return}
+if(b.dataset.a==='next'){run.k++;run.k<run.p.length?renderQ():result()}
+if(b.dataset.a==='back'){run=null;$('#qplay').hidden=true;$('#qsetup').hidden=false;wn()}
+if(b.dataset.a==='again'){const m=run.miss;run={p:shuf(m),k:0,ok:0,miss:[]};renderQ()}});
+function result(){const n=run.p.length,pct=Math.round(run.ok/n*100);
+$('#qplay').innerHTML=`<div class="big">${run.ok} / ${n}</div><p style="margin:6px 0 0">正答率 ${pct}%　${pct>=80?'よくできています。':pct>=60?'あと一歩。間違えた問題を見直そう。':'資料と評価表を見直してから、もう一度。'}</p>
+${run.miss.length?`<div class="rev">${run.miss.map(i=>`<div><b>${esc(Q[i][1])}</b><br>正解：${esc(Q[i][2][0])}</div>`).join('')}</div>`:''}
+<div class="row">${run.miss.length?'<button class="go" data-a="again">間違えた問題をもう一度</button>':''}<button data-a="back">範囲を選び直す</button></div>`}
+
+/* ---------- generic segmented rows ---------- */
+const seg=(key,vals,sel,dis)=>`<div class="seg">${vals.map(([v,l])=>`<button data-k="${key}" data-v="${v}" class="${sel===v?'on':''}" ${dis?'disabled':''}>${l}</button>`).join('')}</div>`;
+
+/* ---------- BI ---------- */
+const BI=[['食事',[[10,'10 自立'],[5,'5 部分介助'],[0,'0 全介助']],'自助具の装着可。おかずを切ってもらう→5'],
+['移乗（車椅子⇔ベッド）',[[15,'15 自立'],[10,'10 軽度介助・監視'],[5,'5 座れるがほぼ全介助'],[0,'0 全介助・不可']],'ブレーキ・フットレスト操作を含む'],
+['整容',[[5,'5 自立'],[0,'0 介助']],'洗面・整髪・歯みがき・ひげそり'],
+['トイレ動作',[[10,'10 自立'],[5,'5 部分介助'],[0,'0 全介助']],'衣服の操作・後始末を含む'],
+['入浴',[[5,'5 自立'],[0,'0 介助']],'浴槽・シャワーどちらでも'],
+['歩行（移動）',[[15,'15 45m以上自立'],[10,'10 介助歩行45m'],[5,'5 車椅子45m操作'],[0,'0 上記以外']],'補装具可（車椅子・歩行器は除く）'],
+['階段昇降',[[10,'10 自立'],[5,'5 介助・監視'],[0,'0 不能']],'手すりの使用は問わない'],
+['着替え',[[10,'10 自立'],[5,'5 部分介助'],[0,'0 上記以外']],'靴・ファスナー・装具を含む。5点は半分以上自分で'],
+['排便コントロール',[[10,'10 失禁なし'],[5,'5 ときに失禁'],[0,'0 上記以外']],'浣腸・坐薬の扱いを含む'],
+['排尿コントロール',[[10,'10 失禁なし'],[5,'5 ときに失禁'],[0,'0 上記以外']],'収尿器の扱いを含む']];
+let bi={};
+function drawBI(){$('#biL').innerHTML=BI.map((it,i)=>`<div class="item"><h3>${it[0]}<em>${it[2]}</em></h3>${seg('bi'+i,it[1],bi[i])}</div>`).join('');
+const k=Object.keys(bi);$('#biT').textContent=k.reduce((s,i)=>s+bi[i],0);$('#biN').textContent=k.length<10?`未採点 ${10-k.length}項目`:'全項目採点済み'}
+$('#biL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bi[b.dataset.k.slice(2)]=+b.dataset.v;drawBI()});
+$('#biCase').onclick=()=>{bi={0:5,1:10,2:5,3:5,4:0,5:5,6:5,7:5,8:10,9:10};drawBI()};
+$('#biClr').onclick=()=>{bi={};drawBI()};drawBI();
+
+/* ---------- FIM ---------- */
+const FIM=[['セルフケア',['食事','整容','清拭','更衣（上半身）','更衣（下半身）','トイレ動作']],['排泄',['排尿管理','排便管理']],['移乗',['ベッド・椅子・車椅子','トイレ','浴槽・シャワー']],['移動',['歩行・車椅子','階段']],['コミュニケーション',['理解','表出']],['社会的認知',['社会的交流','問題解決','記憶']]];
+const FN=FIM.flatMap(g=>g[1]);
+const HINT={2:'10部位（背中除く）：8〜9→4、5〜7→3、3〜4→2、2以下→1',5:'①下げる②清潔③上げる。便器への移乗は含まない',6:'介助量と失敗頻度の低い方',7:'介助量と失敗頻度の低い方',8:'行きと帰りで違えば低い方',11:'いちばん多く使う手段。車椅子は最高6点',12:'12〜14段。行っていなければ1点'};
+const FL=['','全介助','最大介助','中等度','最小介助','監視・準備','修正自立','完全自立'];
+let fim={};
+function drawFIM(){let n=0;$('#fimL').innerHTML=FIM.map((g,gi)=>`<div class="grp">${g[0]}${gi<4?'':'<span class="tag g">認知</span>'}</div>`+g[1].map(nm=>{const i=n++;return`<div class="item"><h3>${nm}<em>${fim[i]?fim[i]+'点 '+FL[fim[i]]:''}</em></h3>${HINT[i]?`<div class="note" style="margin:2px 0 0">${HINT[i]}</div>`:''}${seg('f'+i,[7,6,5,4,3,2,1].map(v=>[v,String(v)]),fim[i])}</div>`}).join('')).join('');
+const s=(a,b)=>{let t=0;for(let i=a;i<b;i++){if(!fim[i])return null;t+=fim[i]}return t};
+const m=s(0,13),c=s(13,18);$('#fimM').textContent=m??'–';$('#fimC').textContent=c??'–';$('#fimT').textContent=m!=null&&c!=null?m+c:'–';
+$('#fimBars').innerHTML=FN.map((nm,i)=>`<div><span>${nm.replace('（上半身）','（上）').replace('（下半身）','（下）')}</span><span><i class="${fim[i]&&fim[i]<=3?'lo':''}" style="width:${(fim[i]||0)/7*100}%"></i></span><span>${fim[i]||''}</span></div>`).join('')}
+$('#fimL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fim[b.dataset.k.slice(1)]=+b.dataset.v;drawFIM()});
+$('#fimCase').onclick=()=>{fim={0:5,1:5,2:3,3:6,4:3,5:4,6:7,7:7,8:4,9:5,10:4,11:6,12:1};drawFIM()};
+$('#fimClr').onclick=()=>{fim={};drawFIM()};drawFIM();
+
+/* FIM flow (運動項目) */
+const FLOW={a:['介助者なしで行える？（見守り・準備・声かけも要らない）',[['はい','b'],['いいえ','c']]],b:['補助具・時間延長・安全への配慮が要る？（装具・自助具・杖も補助具）',[['いいえ','=7'],['はい','=6']]],c:['体に触れる介助が要る？（見守り・準備・声かけだけなら「いいえ」）',[['いいえ','=5'],['はい','d']]],d:['自分で行っている割合は？',[['75%以上','=4'],['50〜74%','=3'],['25〜49%','=2'],['25%未満','=1']]]};
+let fs='a',path=[];
+function drawFlow(){const el=$('#flow');if(fs[0]==='='){const v=+fs.slice(1);el.innerHTML=`<div class="qq">採点フロー（運動項目）</div><div class="res">${v}点　${FL[v]}</div><div class="note">${path.map(esc).join(' → ')}</div><div class="row" style="margin-top:6px"><button data-f="reset">もう一度</button></div>`;return}
+const [q,opts]=FLOW[fs];el.innerHTML=`<div class="qq">採点フロー（運動項目）：${q}</div><div class="seg">${opts.map(([l,t])=>`<button data-f="${t}" data-l="${l}">${l}</button>`).join('')}${fs!=='a'?'<button data-f="reset">最初から</button>':''}</div>`}
+$('#flow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='reset'){fs='a';path=[]}else{path.push(b.dataset.l);fs=b.dataset.f}drawFlow()});drawFlow();
+
+/* ---------- ARAT ---------- */
+const AR=[['つかみ（Grasp）',['木製ブロック 10cm','木製ブロック 2.5cm','木製ブロック 5cm','木製ブロック 7.5cm','クリケットボール 7.5cm','砥石（側方把握）']],
+['握り（Grip）',['グラスからグラスへ水を注ぐ','円筒 2.25cm をペグへ','円筒 1cm をペグへ','ワッシャーをペグに通す']],
+['つまみ（Pinch）',['金属球 6mm・母指と環指','ビー玉 1.5cm・母指と示指','金属球 6mm・母指と中指','金属球 6mm・母指と示指','ビー玉 1.5cm・母指と環指','ビー玉 1.5cm・母指と中指']],
+['粗大運動（Gross）',['手を後頭部へ','手を頭頂部へ','手を口元へ']]];
+let ar=AR.map(g=>g[1].map(()=>null));
+function evalSub(gi){const v=ar[gi],n=v.length,max=n*3;
+if(v[0]==null)return{st:v.map((_,i)=>i?'wait':'need'),tot:null,msg:'1番目から'};
+if(v[0]===3)return{st:v.map((_,i)=>i?'a3':'in'),tot:max,msg:'1番目3点 → 全項目3点'};
+if(gi===3){if(v[0]===0)return{st:v.map((_,i)=>i?'a0':'in'),tot:0,msg:'1項目目0点 → 0点'};const done=v.every(x=>x!=null);return{st:v.map(()=>'in'),tot:done?v.reduce((a,b)=>a+b,0):null,msg:done?'全項目実施':'残りを実施'}}
+if(v[1]==null)return{st:v.map((_,i)=>i===0?'in':i===1?'need':'wait'),tot:null,msg:'次は2番目（最も易しい）'};
+if(v[1]===0)return{st:v.map((_,i)=>i<2?'in':'a0'),tot:0,msg:'2番目0点 → サブテスト0点'};
+const done=v.every(x=>x!=null);return{st:v.map(()=>'in'),tot:done?v.reduce((a,b)=>a+b,0):null,msg:done?'全項目実施':'残りをすべて実施'}}
+function drawAR(){let all=0,ok=true;$('#arL').innerHTML=AR.map((g,gi)=>{const r=evalSub(gi);if(r.tot==null)ok=false;else all+=r.tot;
+return`<div class="grp">${g[0]}　${r.tot==null?'–':r.tot} / ${g[1].length*3}点 <span class="tag ${r.tot==null?'':'g'}">${r.msg}</span></div>`+g[1].map((nm,i)=>{const s=r.st[i],auto=s==='a3'?3:s==='a0'?0:null;
+return`<div class="item"><h3>${i+1}. ${nm}<em>${s==='a3'?'自動で3点（実施不要）':s==='a0'?'実施不要（0点）':s==='wait'?'まだ':s==='need'?'次に実施':''}</em></h3>${seg('a'+gi+'_'+i,[[3,'3'],[2,'2'],[1,'1'],[0,'0']],auto??ar[gi][i],s!=='in'&&s!=='need')}</div>`}).join('')}).join('');
+$('#arT').textContent=ok?all:'–';$('#arS').textContent=ok?'':'未完了のサブテストあり'}
+$('#arL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const [g,i]=b.dataset.k.slice(1).split('_').map(Number);ar[g][i]=+b.dataset.v;
+if(i===0||(i===1&&g!==3))for(let j=i+1;j<ar[g].length;j++)ar[g][j]=null;drawAR()});
+$('#arClr').onclick=()=>{ar=AR.map(g=>g[1].map(()=>null));drawAR()};drawAR();
+
+/* ---------- MFT ---------- */
+const MF=[['FE 上肢の前方挙上',['44°以下','45〜89°','90〜134°','135°以上']],['LE 上肢の側方挙上',['44°以下','45〜89°','90〜134°','135°以上']],
+['PO 手掌で後頭部に触れる',['わずかに動く','剣状突起より上','後頭部・側頭部に触れる','MP関節が正中を越える']],['PD 手掌で背部に触れる',['肩がわずかに動く','同側の殿部に触れる','指先が背部正中に触れる','MP関節が正中を越える']],
+['GR 握る（軟式野球ボール）',['介助で握らせ保持','持ち上げて放せる','介助なしで握って持ち上げる']],['PI つまむ',['鉛筆','コイン','針']],
+['CC 立方体を運ぶ（5秒）',['1〜2個','3〜4個','5〜6個','7〜8個']],['PP ペグボード（30秒）',['1〜3本','4〜6本','7〜9本','10〜12本','13〜15本','16本以上']]];
+let mf=MF.map(()=>0);
+function drawMF(){$('#mfL').innerHTML=MF.map((t,i)=>`<div class="item"><h3>${t[0]}<em>${mf[i]} / ${t[1].length}点</em></h3>${seg('m'+i,[[0,'0 不可']].concat(t[1].map((l,j)=>[j+1,(j+1)+' '+l])),mf[i])}</div>`).join('');
+const s=mf.reduce((a,b)=>a+b,0),f=s*3.125;$('#mfS').textContent=s;$('#mfF').textContent=f%1?f.toFixed(2):f;
+$('#mfB').textContent=f>=20&&f<40?'目安：BrS Ⅲ 相当':f>=40&&f<=60?'目安：BrS Ⅳ 相当':''}
+$('#mfL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mf[+b.dataset.k.slice(1)]=+b.dataset.v;drawMF()});
+$('#mfClr').onclick=()=>{mf=MF.map(()=>0);drawMF()};drawMF();
+
+/* ---------- BBT / grip ---------- */
+const num=id=>{const v=$(id).value;return v===''?null:+v};
+function drawBBT(){const p=num('#bP'),n=num('#bN'),pr=num('#bPrev'),o=[];
+if(p!=null&&n)o.push(`左右比（麻痺側÷非麻痺側）：<b>${Math.round(p/n*100)}%</b>`);
+if(p!=null&&pr!=null){const d=p-pr;o.push(`前回からの変化：<b>${d>0?'+':''}${d}個</b>　${Math.abs(d)>5.5?'MDC 5.5個を超えた変化。':'MDC 5.5個以内。測定誤差の可能性がある。'}`)}
+if(n!=null)o.push(`健常成人（20〜80歳）の平均は約75〜78個。60歳以上ではおおむね60〜70個台。年齢・性別の基準値と比べる。`);
+o.push('「粗大」な巧緻性の検査。つまみの質や代償動作は観察して別に記録する。');
+$('#bOut').innerHTML=o.map(x=>`<div>${x}</div>`).join('')}
+function drawGrip(){const m=$('#gS').value==='m',cut=m?28:18,r=num('#gR'),l=num('#gL'),o=[];
+[['右',r],['左',l]].forEach(([s,v])=>{if(v!=null)o.push(`${s} ${v}kg：<b>${v<cut?'握力低下':'基準以上'}</b>（AWGS 2019：${m?'男性':'女性'} ${cut}kg未満で低下）`)});
+if(r!=null&&l!=null&&Math.max(r,l)>0)o.push(`左右差：${Math.abs(r-l).toFixed(1)}kg（弱い側は強い側の ${Math.round(Math.min(r,l)/Math.max(r,l)*100)}%）。利き手がやや強いのが一般的。差が大きければ原因を考える。`);
+o.push('機種や方法が違う値はそのまま比べられない。同じ機種・方法・時間帯で経過を見る。');
+$('#gOut').innerHTML=o.map(x=>`<div>${x}</div>`).join('')}
+['#bP','#bN','#bPrev'].forEach(s=>$(s).addEventListener('input',drawBBT));['#gS','#gR','#gL'].forEach(s=>$(s).addEventListener('input',drawGrip));drawBBT();drawGrip();
+
+/* ---------- MAL ---------- */
+const ML=['本や新聞を持って読む','タオルで顔や体を拭く','コップを持ち上げる','歯ブラシで歯を磨く','ひげを剃る／化粧をする','鍵を使ってドアを開ける','字を書く／キーボードを打つ','立っているときに体を支える','服の袖に腕を通す','物を持って移動させる','フォークやスプーンで食べる','くしやブラシで髪をとかす','取っ手を持ってカップを持つ','シャツのボタンをとめる'];
+const opt='<option value="">—</option>'+[0,1,2,3,4,5].map(v=>`<option>${v}</option>`).join('');
+$('#maL').innerHTML='<span class="h">動作</span><span class="h">AOU</span><span class="h">QOM</span>'+ML.map((t,i)=>`<span>${i+1}. ${t}</span><select id="ma${i}a" aria-label="${t} AOU">${opt}</select><select id="ma${i}q" aria-label="${t} QOM">${opt}</select>`).join('');
+function drawMAL(){const av=c=>{const v=ML.map((_,i)=>$('#ma'+i+c).value).filter(x=>x!=='').map(Number);return v.length?{m:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}:null};
+const A=av('a'),Qm=av('q');$('#maA').textContent=A?A.m.toFixed(2):'–';$('#maQ').textContent=Qm?Qm.m.toFixed(2):'–';$('#maN').textContent=A?`採点 ${A.n}項目`:'';
+const o=[],ch=(lab,cur,prev)=>{if(cur&&prev!=null){const d=cur.m-prev;o.push(`${lab}の変化：<b>${d>=0?'+':''}${d.toFixed(2)}点</b>　${d>=1?'MCID（約1.0〜1.1点）に達している。':'MCID（約1.0〜1.1点）未満。'}`)}};
+ch('AOU',A,num('#maPA'));ch('QOM',Qm,num('#maPQ'));o.push('自己報告なので、認知機能低下・失語・病識低下があると信頼性が下がる。家族の話や観察で裏づけをとる。');
+$('#maOut').innerHTML=o.map(x=>`<div>${x}</div>`).join('')}
+$('#maL').addEventListener('change',drawMAL);['#maPA','#maPQ'].forEach(s=>$(s).addEventListener('input',drawMAL));
+$('#maClr').onclick=()=>{document.querySelectorAll('#maL select').forEach(s=>s.value='');$('#maPA').value='';$('#maPQ').value='';drawMAL()};drawMAL();
+
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
